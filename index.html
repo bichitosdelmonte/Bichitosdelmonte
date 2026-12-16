@@ -408,6 +408,7 @@
   const product=id=>CONFIG.products.find(p=>p.id===id);
   function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
   const storedCart=readStore("bdm_cart",[]);
+  const legacyNames={};
   const PER_PAGE=20;
   
 let cart=(Array.isArray(storedCart)?storedCart:[]).map(i=>{if(!i||typeof i!=="object")return null;const namedId=legacyNames[i.name]||legacyNames[i.productName]||legacyNames[i.product?.name];const id=namedId||i.id;const p=product(id);if(!p||!Number.isInteger(i.qty)||i.qty<=0)return null;const variation=p.variations.includes(i.variation)?i.variation:p.variations[0]||"Única";return {id:p.id,variation,qty:i.qty}}).filter(Boolean);
