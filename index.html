@@ -241,7 +241,9 @@
     instagram: "", facebook: "", email: "",
     shipping: null, // Tarifa COP; null = envío por confirmar. Puede ser un número, p. ej. 12000.
     deliveryMethods: ["Envío a domicilio", "Recoger en la Universidad Nacional de Colombia - Sede Bogotá"],
-    coupons: {}, // Ejemplo futuro: { CODIGO: { type:"percent", value:10 } } o { type:"fixed", value:5000 }
+    coupons: {
+	URRAS: { type:"percent", value:20 },
+	}, // Ejemplo futuro: { CODIGO: { type:"percent", value:10 } } o { type:"fixed", value:5000 }
     paymentGateway: { provider:null, enabled:false }, // Reservado para futura integración autorizada.
     faqAnswers: [
       "Puedes buscar el producto en nuestro catálogo, añadir al carrito y finalizar tu pago. Posteriormente te contactaremos por WhatsApp para confirmar tu compra.",
